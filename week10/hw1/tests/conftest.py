@@ -1,5 +1,5 @@
 import pytest
-from app import app as flask_app  # Import ứng dụng Flask từ app.py
+from app import app as flask_app
 
 @pytest.fixture()
 def app():
