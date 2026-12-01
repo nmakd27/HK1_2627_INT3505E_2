@@ -1,0 +1,16 @@
+groups:
+  - name: flask_api_alerts
+    rules:
+      - alert: ApiP95High
+        expr: |
+          histogram_quantile(0.95, 
+            sum by (le) (
+              rate(flask_http_request_duration_seconds_bucket[5m])
+            )
+          ) > 1.0
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "API P95 Latency quá cao (> 1s)"
+          description: "Độ trễ p95 của Flask API hiện tại là {{ $value }}s, vượt quá ngưỡng cho phép (1s)."
